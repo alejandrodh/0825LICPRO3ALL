@@ -50,6 +50,9 @@ class FichaPersonaje extends Component {
         let favsActualizado = JSON.stringify(favoritos);
         localStorage.setItem("favsMovies", favsActualizado);
         console.log(localStorage);
+
+        //Cambiamos el estado para que se modifique la interfaz y se muestre el botón para quitar.
+        this.setState({favs: true});
         
 
     }
@@ -74,6 +77,9 @@ class FichaPersonaje extends Component {
         let favsActualizado = JSON.stringify(favoritos);
         localStorage.setItem("favsMovies", favsActualizado);
         console.log(localStorage);
+
+        //Cambiamos el estado para que se modifique la interfaz y se muestre el botón para aqgregar.
+        this.setState({favs: false});
 
     }
 
