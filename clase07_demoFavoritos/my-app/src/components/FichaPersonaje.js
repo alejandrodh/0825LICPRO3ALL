@@ -11,8 +11,22 @@ class FichaPersonaje extends Component {
     //2do momento. Encontrarse en el array de favoritos.
     componentDidMount(){
         //Chequer si la terjeta está o no en el array de favioritos.
+        console.log("Chequeando id en array local");
+        //Vamos a necesitar un array para guardar o recuperar datos del storage
+        let favoritos = [];
+        
+        let recuperoStorage = localStorage.getItem("favsMovies");
+        //Chequear si hay array de favoritos
+        if (recuperoStorage !== null){
+            //Recuperarlo y parsearlo.
+            favoritos = JSON.parse(recuperoStorage);
 
-        //Modificar la interfaz visual
+            //Modificar la interfaz visual
+            if(favoritos.includes(this.props.data.id)){
+                this.setState({favs:true})
+            }
+        }
+
 
     }
 
