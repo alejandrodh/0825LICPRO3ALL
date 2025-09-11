@@ -44,10 +44,6 @@ class Favorites extends Component {
 
 
     quitarFavorito (id)  {
-        let favsStorage = JSON.parse(localStorage.getItem("favsCharacters")) || [];
-        favsStorage = favsStorage.filter(favId => favId !== id);
-        localStorage.setItem("favsCharacters", JSON.stringify(favsStorage));
-
         this.setState({
             favoritos: this.state.favoritos.filter(p => p.id !== id)
         });
