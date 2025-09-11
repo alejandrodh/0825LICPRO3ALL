@@ -41,6 +41,10 @@ class FichaPersonaje extends Component {
         const stStringificado = JSON.stringify(stFiltrado)
         localStorage.setItem('rmFavs', stStringificado)        
         this.setState({favs: false})
+
+        if(this.props.sacarFavoritosState){
+            this.props.sacarFavoritosState(id)
+        }
     }
 
 
