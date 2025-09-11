@@ -15,8 +15,7 @@ class Favorites extends Component {
     }
 
     componentDidMount(){
-        let favoritos = [];
-
+        
         let recuperoStorage = localStorage.getItem("favsCharacters");
         
         //Chequear si hay array de favoritos
@@ -24,23 +23,25 @@ class Favorites extends Component {
             //Parsearlo.
             let idFavoritos = JSON.parse(recuperoStorage);
             console.log(recuperoStorage);
-            // console.log(idFavoritos);
+            console.log(idFavoritos);
 
-            for (let i=0; i<idFavoritos.length; i++){
-                fetch("https://rickandmortyapi.com/api/character/" + idFavoritos[i])
+            let personajes = [];
+            idFavoritos.map(function(unIdFavorito){
+                return fetch("https://rickandmortyapi.com/api/character/" + unIdFavorito)
                     .then(response => response.json())
                     .then(data => { 
-                        favoritos.push(data);
+                        // personajes.push(data);
+                        console.log(data);
+                        
+                        // this.setState({ 
+                        //     favoritos: personajes,
+                        //     personajes: true
+                        // })
                     })
-                    .catch( e => console.log(e))
-                    console.log(favoritos);
-                }
-
-                this.setState({ 
-                    personajes: true,
-                    favoritos: favoritos,
-                })
+                .catch( e => console.log(e))
+            })
         }
+    
     }
 
     render(){
@@ -51,7 +52,7 @@ class Favorites extends Component {
                 <h1>Personajes favoritos</h1>
                 { this.state.personajes === false ? 
                     <p>No hay personajes favoritos seleccionados.</p> :
-                  this.state.favoritos.map( unFavorito => <p >{ unFavorito.name }</p>)        
+                  this.state.favoritos.map( unFavorito => <FichaPersonaje data={ unFavorito } key={unFavorito.id}/>)        
                 }
             </section>
         )
