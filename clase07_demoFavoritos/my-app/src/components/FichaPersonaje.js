@@ -15,7 +15,7 @@ class FichaPersonaje extends Component {
         //Vamos a necesitar un array para guardar o recuperar datos del storage
         let favoritos = [];
         
-        let recuperoStorage = localStorage.getItem("favsMovies");
+        let recuperoStorage = localStorage.getItem("favsCharacters");
         //Chequear si hay array de favoritos
         if (recuperoStorage !== null){
             //Recuperarlo y parsearlo.
@@ -36,7 +36,7 @@ class FichaPersonaje extends Component {
         //Vamos a necesitar un array para guardar o recuperar datos del storage
         let favoritos = [];
         
-        let recuperoStorage = localStorage.getItem("favsMovies");
+        let recuperoStorage = localStorage.getItem("favsCharacters");
         //Chequear si hay array de favoritos
         if (recuperoStorage !== null){
             //Recuperarlo y parsearlo.
@@ -48,7 +48,7 @@ class FichaPersonaje extends Component {
 
         //Pasarlo a string y guardarlo en localstorage
         let favsActualizado = JSON.stringify(favoritos);
-        localStorage.setItem("favsMovies", favsActualizado);
+        localStorage.setItem("favsCharacters", favsActualizado);
         console.log(localStorage);
 
         //Cambiamos el estado para que se modifique la interfaz y se muestre el botón para quitar.
@@ -62,7 +62,7 @@ class FichaPersonaje extends Component {
         //Vamos a necesitar un array para guardar o recuperar datos del storage
         let favoritos = [];
         
-        let recuperoStorage = localStorage.getItem("favsMovies");
+        let recuperoStorage = localStorage.getItem("favsCharacters");
         //Chequear si hay array de favoritos
         if (recuperoStorage !== null){
             //Recuperarlo y parsearlo.
@@ -75,7 +75,7 @@ class FichaPersonaje extends Component {
 
         //Pasarlo a string y guardarlo en localstorage
         let favsActualizado = JSON.stringify(favoritos);
-        localStorage.setItem("favsMovies", favsActualizado);
+        localStorage.setItem("favsCharacters", favsActualizado);
         console.log(localStorage);
 
         //Cambiamos el estado para que se modifique la interfaz y se muestre el botón para aqgregar.
