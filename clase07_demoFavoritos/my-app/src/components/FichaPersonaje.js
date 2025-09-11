@@ -31,7 +31,7 @@ class FichaPersonaje extends Component {
     }
 
 
-    agregarAFavoritos(){
+    agregarAFavoritos(id){
         console.log("Agregamos un id en un array local");
         //Vamos a necesitar un array para guardar o recuperar datos del storage
         let favoritos = [];
@@ -44,7 +44,7 @@ class FichaPersonaje extends Component {
         }
 
         //Agregar un id al array. (El control del id en el array lo hizo componentDidMount).
-        favoritos.push(this.props.data.id)
+        favoritos.push(id);
 
         //Pasarlo a string y guardarlo en localstorage
         let favsActualizado = JSON.stringify(favoritos);
@@ -57,7 +57,7 @@ class FichaPersonaje extends Component {
 
     }
 
-    quitarDeFavoritos(){
+    quitarDeFavoritos(id){
         console.log("Quitamos un id en un array local");
         //Vamos a necesitar un array para guardar o recuperar datos del storage
         let favoritos = [];
@@ -70,12 +70,13 @@ class FichaPersonaje extends Component {
         }
 
         //Quitar el id del array (El control del id en el array lo hizo componentDidMount)
-        let posicionEnElArray = favoritos.indexOf(this.props.data.id); //Para saber en dónde está el id.
-        favoritos.splice(posicionEnElArray,1) //Elimina el id del array.
+        let favsActualizado = favoritos.filter(function(idFavorito){
+            return idFavorito !== id
+        })
 
         //Pasarlo a string y guardarlo en localstorage
-        let favsActualizado = JSON.stringify(favoritos);
-        localStorage.setItem("favsCharacters", favsActualizado);
+        let favsToStorage = JSON.stringify(favsActualizado);
+        localStorage.setItem("favsCharacters", favsToStorage);
         console.log(localStorage);
 
         //Cambiamos el estado para que se modifique la interfaz y se muestre el botón para aqgregar.
@@ -91,9 +92,9 @@ class FichaPersonaje extends Component {
                 <p>Nombre: {this.props.data.name}</p>
                 {/* Mostrar el botón que corresponda según si la tarjeta está o no en favoritos */}
                 { this.state.favs === false ? 
-                <button onClick={()=>this.agregarAFavoritos()} >Agregar a favoritos</button>
+                <button onClick={()=>this.agregarAFavoritos(this.props.data.id)} >Agregar a favoritos</button>
                  :
-                <button onClick={()=>this.quitarDeFavoritos()} >Quitar a favoritos</button>
+                <button onClick={()=>this.quitarDeFavoritos(this.props.data.id)} >Quitar a favoritos</button>
                 }
                 
                                 
