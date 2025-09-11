@@ -1,4 +1,62 @@
-// Página de favoritos.
-// Agregar la pantalla en el ruteador.
-//Recorremos el array de favoritos de localstrage y hacemos una petición por cada id.
+import React, { Component } from 'react'
+import FichaPersonaje from '../components/FichaPersonaje'
+export default class Favorites extends Component {
+    constructor(props){
+        super(props)
+        this.state = {
+            hayFavs: null,
+            favoritos: []
+        }
+    }
 
+    componentDidMount(){
+        const storage = localStorage.getItem('rmFavs')
+        const stParseado = JSON.parse(storage)
+        if(stParseado !== null && stParseado.length > 0){
+            // Comentar este bloque de codigo cuando se enteren del bug vvv           
+            stParseado.map(
+                (id) => 
+                    fetch('https://rickandmortyapi.com/api/character/' + id)
+                    .then((resp) => resp.json())
+                    .then(data => this.setState({favoritos: this.state.favoritos.concat(data)}))
+                    .catch(err => console.log(err))
+            )
+            this.setState({hayFavs: true})
+            //^^^^^^
+
+            //Descomentar este bloque de codigo cuando se enteren del bug y ya tengan comentado el bloque de arriba
+            //vvv
+            // Promise.all(
+            //     stParseado.map(
+            //     (id) => 
+            //         fetch('https://rickandmortyapi.com/api/character/' + id)
+            //         .then((resp) => resp.json())
+            //         .then(data => data)
+            // ))
+            // .then(dataCompleta => this.setState({favoritos: dataCompleta, hayFavs: true}))
+            // .catch(err => console.log(err))
+            // ^^^
+        } else {
+            this.setState({hayFavs: false})
+        }
+    }
+
+    render() {
+        return (
+            <section>
+                <div>Favorites hey</div>
+                <div>
+                    { this.state.hayFavs === null ? 
+                        <p>Buscando favoritos...</p> 
+                        :
+                        this.state.hayFavs ?
+                            this.state.favoritos.map( unPersonaje => <FichaPersonaje data={ unPersonaje } key={unPersonaje.id}/>)
+                        :
+                        <p>No hay favoritos</p>
+                    }
+                </div>
+            </section>
+
+        )
+    }
+}

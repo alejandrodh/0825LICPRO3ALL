@@ -8,36 +8,39 @@ class FichaPersonaje extends Component {
         }
     }
 
-    //2do momento. Encontrarse en el array de favoritos.
     componentDidMount(){
-        //Chequer si la terjeta está o no en el array de favioritos.
-
-        //Modificar la interfaz visual
-
+        const storage = localStorage.getItem('rmFavs')
+        const stParseado = JSON.parse(storage)
+        const elPersonajeEsFav = stParseado.includes(this.props.data.id)
+        if(elPersonajeEsFav){
+            this.setState({favs: true})
+        }
     }
 
 
-    agregarAFavoritos(){
-        console.log("Agrego un id en un array local");
-        //Chequear si hay array de favoritos
-
-        //Recuperarlo y parsearlo.
-
-        //Agregar un id al array. (El control del id en el array lo hizo componentDidMount
-
-        //Pasarlo a string y guardarlo en localstorage
+    agregarAFavoritos(id){
+        const storage = localStorage.getItem('rmFavs')
+        const stParseado = JSON.parse(storage)
+        if(stParseado === null){
+            const primerFav = [id]
+            const favStringificado = JSON.stringify(primerFav)
+            localStorage.setItem('rmFavs', favStringificado)
+        } else {
+            stParseado.push(id)
+            const favStringificado = JSON.stringify(stParseado)
+            localStorage.setItem('rmFavs', favStringificado)
+        }
+        this.setState({favs: true})
 
     }
 
-    quitarDeFavoritos(){
-         //Chequear si hay array de favoritos
-
-        //Recuperarlo y parsearlo.
-
-        //Quitar el id del array (El control del id en el array lo hizo componentDidMount)
-
-        //Pasarlo a string y guardarlo en localstorage
-
+    quitarDeFavoritos(id){
+        const storage = localStorage.getItem('rmFavs')
+        const stParseado = JSON.parse(storage)
+        const stFiltrado = stParseado.filter(elm => elm !== id)
+        const stStringificado = JSON.stringify(stFiltrado)
+        localStorage.setItem('rmFavs', stStringificado)        
+        this.setState({favs: false})
     }
 
 
@@ -47,10 +50,10 @@ class FichaPersonaje extends Component {
                 <img src={this.props.data.image} alt="RyM"/>
                 <p>Nombre: {this.props.data.name}</p>
                 {/* Mostrar el botón que corresponda según si la tarjeta está o no en favoritos */}
-                { this.state.favs === false ? 
-                <button onClick={()=>this.agregarAFavoritos()} >Agregar a favoritos</button>
+                { this.state.favs ? 
+                    <button onClick={()=>this.quitarDeFavoritos(this.props.data.id)} >Quitar a favoritos</button>
                  :
-                <button onClick={()=>this.quitarDeFavoritos()} >Quitar a favoritos</button>
+                    <button onClick={()=>this.agregarAFavoritos(this.props.data.id)} >Agregar a favoritos</button>
                 }
                 
                                 
