@@ -1,63 +1,72 @@
-import React, {Component} from 'react';
+import React, { Component } from 'react';
 
 class FichaPersonaje extends Component {
-    constructor(props){
-        super(props)
-        this.state = {
-            favs: false            
+  constructor(props) {
+    super(props);
+    this.state = {
+      favs: false, 
+    };
+  }
+
+  componentDidMount() {
+    const id = this.props.data.id;
+    const favoritos = JSON.parse(localStorage.getItem('favoritos')) || [];
+     // Verificar si está en favoritos
+    if (favoritos.includes(id)) {
+      this.setState({ favs: true }); // Si está actualizo el estado
+    }
+  }
+
+  agregarAFavoritos = () => {
+    const id = this.props.data.id; 
+    let favoritos = JSON.parse(localStorage.getItem('favoritos')) || []; 
+    if (!favoritos.includes(id)) {
+      favoritos.push(id); //
+      localStorage.setItem('favoritos', JSON.stringify(favoritos)); 
+      this.setState(
+        { 
+          favs: true 
         }
+      ); 
     }
+  };
 
-    //2do momento. Encontrarse en el array de favoritos.
-    componentDidMount(){
-        //Chequer si la terjeta está o no en el array de favioritos.
+// agregarAFavoritos = () => {
+//   const id = this.props.data.id;
+//   localStorage.setItem('favoritos', JSON.stringify([id]));
+//   this.setState(
+// {  
+//   favs: true 
+// }
+//);
+// };
 
-        //Modificar la interfaz visual
+ 
+  quitarDeFavoritos = () => {
+    const id = this.props.data.id;
+    let favoritos = JSON.parse(localStorage.getItem('favoritos')) || []; 
+    favoritos = favoritos.filter((elm)=> elm !== id)
+    localStorage.setItem('favoritos', JSON.stringify(favoritos)); 
+    this.setState(
+      { 
+        favs: false 
+      }
+    );
+  };
 
-    }
-
-
-    agregarAFavoritos(){
-        console.log("Agrego un id en un array local");
-        //Chequear si hay array de favoritos
-
-        //Recuperarlo y parsearlo.
-
-        //Agregar un id al array. (El control del id en el array lo hizo componentDidMount
-
-        //Pasarlo a string y guardarlo en localstorage
-
-    }
-
-    quitarDeFavoritos(){
-         //Chequear si hay array de favoritos
-
-        //Recuperarlo y parsearlo.
-
-        //Quitar el id del array (El control del id en el array lo hizo componentDidMount)
-
-        //Pasarlo a string y guardarlo en localstorage
-
-    }
-
-
-    render(){
-        return(
-            <article>
-                <img src={this.props.data.image} alt="RyM"/>
-                <p>Nombre: {this.props.data.name}</p>
-                {/* Mostrar el botón que corresponda según si la tarjeta está o no en favoritos */}
-                { this.state.favs === false ? 
-                <button onClick={()=>this.agregarAFavoritos()} >Agregar a favoritos</button>
-                 :
-                <button onClick={()=>this.quitarDeFavoritos()} >Quitar a favoritos</button>
-                }
-                
-                                
-            </article>
-        )
-    }
-
+  render() {
+    return (
+      <article>
+        <img src={this.props.data.image} alt={this.props.data.name} />
+        <p>Nombre: {this.props.data.name}</p>
+        {this.state.favs ? (
+          <button onClick={this.quitarDeFavoritos}>Quitar de favoritos</button>
+        ) : (
+          <button onClick={this.agregarAFavoritos}>Agregar a favoritos</button>
+        )}
+      </article>
+    );
+  }
 }
 
 export default FichaPersonaje;
