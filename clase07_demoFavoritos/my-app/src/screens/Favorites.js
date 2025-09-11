@@ -25,8 +25,7 @@ class Favorites extends Component {
         if (recuperoStorage !== null) {
             favoritos = JSON.parse(recuperoStorage);
             console.log(favoritos);
-            this.setState({ favoritos: favoritos });
-        }
+
         let personajes = [];
         favoritos.map(id => {
             fetch(`https://rickandmortyapi.com/api/character/${id}`)
@@ -36,9 +35,9 @@ class Favorites extends Component {
                     this.setState({ favoritos: personajes });
                 })
                 .catch(err => console.log(err))
-        })
-
-        console.log(personajes);
+            })
+            
+        }
     }
 
 
