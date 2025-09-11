@@ -57,10 +57,11 @@ class FichaPersonaje extends Component {
 
     }
 
-    quitarDeFavoritos(){
-        console.log("Quitamos un id en un array local");
-        //Vamos a necesitar un array para guardar o recuperar datos del storage
-        let favoritos = [];
+    quitarDeFavoritos() {
+    console.log("Quitamos un id en un array local");
+
+    // Recuperar favoritos desde localStorage
+    let favoritos = [];
         
         let recuperoStorage = localStorage.getItem("favsCharacters");
         //Chequear si hay array de favoritos
@@ -69,19 +70,23 @@ class FichaPersonaje extends Component {
             favoritos = JSON.parse(recuperoStorage);
         }
 
-        //Quitar el id del array (El control del id en el array lo hizo componentDidMount)
-        let posicionEnElArray = favoritos.indexOf(this.props.data.id); //Para saber en dónde está el id.
-        favoritos.splice(posicionEnElArray,1) //Elimina el id del array.
 
-        //Pasarlo a string y guardarlo en localstorage
-        let favsActualizado = JSON.stringify(favoritos);
-        localStorage.setItem("favsCharacters", favsActualizado);
-        console.log(localStorage);
+    // Filtrar el id que queremos quitar
+    favoritos = favoritos.filter(id => id !== this.props.data.id);
 
-        //Cambiamos el estado para que se modifique la interfaz y se muestre el botón para aqgregar.
-        this.setState({favs: false});
+    // Guardar el array actualizado
+    localStorage.setItem("favsCharacters", JSON.stringify(favoritos));
+    console.log(localStorage);
 
+    // Actualizar el estado para la UI
+    this.setState({ favs: false });
+
+    // Llamar al callback del padre si existe
+    if (this.props.quitarFavorito) {
+        this.props.quitarFavorito(this.props.data.id);
     }
+}
+
 
 
     render(){
