@@ -1,11 +1,17 @@
-import { Switch, Route } from 'react-router-dom';
-import Home from './screens/Home';
+import { Route, Switch } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Favorites from "./screens/Favorites";
+import Home from "./screens/Home";
 
 function App() {
   return (
-    <Switch>
-      <Route path='/' exact={ true } component= { Home } />
-    </Switch>
+    <>
+      <Navbar />
+      <Switch>
+        <Route path="/" exact={true} component={Home} />
+        <Route path="/favorites" exact={true} component={Favorites} />
+      </Switch>
+    </>
   );
 }
 
