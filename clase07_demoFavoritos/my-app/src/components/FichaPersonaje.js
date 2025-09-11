@@ -18,7 +18,7 @@ class FichaPersonaje extends Component {
 
 
     agregarAFavoritos(){
-        console.log("Agrego un id en un array local");
+        console.log("Agregamos un id en un array local");
         //Vamos a necesitar un array para guardar o recuperar datos del storage
         let favoritos = [];
         
@@ -41,13 +41,25 @@ class FichaPersonaje extends Component {
     }
 
     quitarDeFavoritos(){
-         //Chequear si hay array de favoritos
-
-        //Recuperarlo y parsearlo.
+        console.log("Quitamos un id en un array local");
+        //Vamos a necesitar un array para guardar o recuperar datos del storage
+        let favoritos = [];
+        
+        let recuperoStorage = localStorage.getItem("favsMovies");
+        //Chequear si hay array de favoritos
+        if (recuperoStorage !== null){
+            //Recuperarlo y parsearlo.
+            favoritos = JSON.parse(recuperoStorage);
+        }
 
         //Quitar el id del array (El control del id en el array lo hizo componentDidMount)
+        let posicionEnElArray = favoritos.indexOf(this.props.data.id); //Para saber en dónde está el id.
+        favoritos.splice(posicionEnElArray,1) //Elimina el id del array.
 
         //Pasarlo a string y guardarlo en localstorage
+        let favsActualizado = JSON.stringify(favoritos);
+        localStorage.setItem("favsMovies", favsActualizado);
+        console.log(localStorage);
 
     }
 
