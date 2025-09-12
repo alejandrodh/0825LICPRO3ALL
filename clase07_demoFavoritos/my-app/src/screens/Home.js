@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import FichaPersonaje from '../components/FichaPersonaje';
+import { Link } from 'react-router-dom';
 
 class Home extends Component {
     constructor(props){
@@ -23,7 +24,8 @@ class Home extends Component {
         
         return(
             <section className='container'>
-                <h1>Home de personajes</h1>
+                <h1>Home de personajes <Link to="/favorites">ir a Favoritos</Link></h1>
+                
                 { this.state.personajes === false ? 
                     <p>Cargando...</p> :
                   this.state.personajes.map( unPersonaje => <FichaPersonaje data={ unPersonaje } key={unPersonaje.id}/>)        

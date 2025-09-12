@@ -4,6 +4,7 @@
 
 import React, { Component } from 'react';
 import FichaPersonaje from '../components/FichaPersonaje';
+import { Link } from 'react-router-dom';
 
 class Favorites extends Component {
     constructor(props){
@@ -26,17 +27,16 @@ class Favorites extends Component {
             console.log(idFavoritos);
 
             let personajes = [];
-            idFavoritos.map(function(unIdFavorito){
+            idFavoritos.map(unIdFavorito =>{
                 return fetch("https://rickandmortyapi.com/api/character/" + unIdFavorito)
                     .then(response => response.json())
                     .then(data => { 
-                        // personajes.push(data);
-                        console.log(data);
+                        personajes.push(data);
                         
-                        // this.setState({ 
-                        //     favoritos: personajes,
-                        //     personajes: true
-                        // })
+                        this.setState({ 
+                            favoritos: personajes,
+                            personajes: true
+                        })
                     })
                 .catch( e => console.log(e))
             })
@@ -49,7 +49,8 @@ class Favorites extends Component {
         
         return(
             <section className='container'>
-                <h1>Personajes favoritos</h1>
+                <h1>Personajes favoritos <Link to="/">ir a Home</Link></h1>
+                
                 { this.state.personajes === false ? 
                     <p>No hay personajes favoritos seleccionados.</p> :
                   this.state.favoritos.map( unFavorito => <FichaPersonaje data={ unFavorito } key={unFavorito.id}/>)        
