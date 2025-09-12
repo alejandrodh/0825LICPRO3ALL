@@ -10,13 +10,12 @@ class Favorites extends Component {
     constructor(props){
         super(props);
         this.state = {
-            personajes: false,
             favoritos:[],
         }
     }
 
     componentDidMount(){
-        
+        //Con esta funcionalidad se obtienen los datos y se muestran en pantalla.
         let recuperoStorage = localStorage.getItem("favsCharacters");
         
         //Chequear si hay array de favoritos
@@ -44,6 +43,15 @@ class Favorites extends Component {
     
     }
 
+    //Si una tarjeta de esta pantalla sale de favoritos hay que moficar el estado de la pantalla para que se recargue sin la tarjata. La función debe ejecutarse en la tarjeta como parte del proceso "quitar favoritos."
+
+    quitarFavoritoDeLaPantalla(id){
+        this.setState({
+            favoritos: this.state.favoritos.filter(p => p.id !== id)
+        });
+    }
+
+
     render(){
         console.log(this.state.personajes);
         
@@ -51,9 +59,9 @@ class Favorites extends Component {
             <section className='container'>
                 <h1>Personajes favoritos <Link to="/">ir a Home</Link></h1>
                 
-                { this.state.personajes === false ? 
+                { this.state.favoritos.length === 0 ? 
                     <p>No hay personajes favoritos seleccionados.</p> :
-                  this.state.favoritos.map( unFavorito => <FichaPersonaje data={ unFavorito } key={unFavorito.id}/>)        
+                  this.state.favoritos.map( unFavorito => <FichaPersonaje data={ unFavorito } key={unFavorito.id} actualizarLista = {(id) => this.quitarFavoritoDeLaPantalla(id)}/>)        
                 }
             </section>
         )

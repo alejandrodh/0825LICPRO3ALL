@@ -82,6 +82,11 @@ class FichaPersonaje extends Component {
         //Cambiamos el estado para que se modifique la interfaz y se muestre el botón para aqgregar.
         this.setState({favs: false});
 
+        //Último paso: modificar el estado de la pantalla ejecutando la función que viene por props. Ponemos el if para chequear que suceda solo en la pantalla de favoritos
+        if (this.props.actualizarLista){
+            this.props.actualizarLista(this.props.data.id);
+        }
+        
     }
 
 
