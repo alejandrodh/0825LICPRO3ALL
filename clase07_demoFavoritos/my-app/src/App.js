@@ -1,13 +1,20 @@
-import { Switch, Route } from 'react-router-dom';
-import Home from './screens/Home';
-import Favorites from './screens/Favorites';
+import React from "react";
+import { Route, Switch } from "react-router-dom";
+import Buscador from "./components/Buscador";
+import Favorites from "./screens/Favorites";
+import Home from "./screens/Home";
+import SearchResults from "./screens/SearchResults";
 
 function App() {
   return (
-    <Switch>
-      <Route path='/' exact={ true } component= { Home } />
-      <Route path='/favorites' component= { Favorites } />
-    </Switch>
+    <React.Fragment>
+      <Buscador />
+      <Switch>
+        <Route path="/" exact={true} component={Home} />
+        <Route path="/favorites" component={Favorites} />
+        <Route path="/search-results/:query" component={SearchResults} />
+      </Switch>
+    </React.Fragment>
   );
 }
 
